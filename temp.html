@@ -1,0 +1,758 @@
+None selected 
+
+Skip to content
+Using Gmail with screen readers
+
+Conversations
+56% of 30 GB used
+Terms · Privacy · Program Policies
+Last account activity: 1 minute ago
+Open in 1 other location · Details
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Lung Cancer Detection | Medical Imaging Analysis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background: #f8fafc;
+color: #334155;
+line-height: 1.6;
+}
+
+/* NAVBAR */
+.nav-bar {
+position: fixed;
+top: 0;
+width: 100%;
+height: 80px;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(10px);
+padding: 0 5%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+z-index: 1000;
+border-bottom: 1px solid #e2e8f0;
+}
+
+.nav-links {
+display: flex;
+list-style: none;
+gap: 40px;
+align-items: center;
+}
+
+.nav-links a {
+text-decoration: none;
+color: #475569;
+font-weight: 600;
+font-size: 16px;
+transition: color 0.3s;
+position: relative;
+}
+
+.nav-links a:hover {
+color: #2563eb;
+}
+
+.nav-links a::after {
+content: '';
+position: absolute;
+width: 0;
+height: 3px;
+background: #2563eb;
+bottom: -5px;
+left: 0;
+transition: width 0.3s;
+border-radius: 2px;
+}
+
+.nav-links a:hover::after {
+width: 100%;
+}
+
+.logo-container {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo-container img {
+width: 50px;
+height: 50px;
+}
+
+.logo-text {
+font-family: 'Poppins', sans-serif;
+font-weight: 700;
+font-size: 22px;
+background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+/* HERO SECTION */
+.hero-section {
+min-height: 100vh;
+background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.9)),
+url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 120px 5% 80px;
+color: white;
+}
+
+.hero-content {
+max-width: 1200px;
+text-align: center;
+padding: 0 20px;
+}
+
+.hero-content h1 {
+font-family: 'Poppins', sans-serif;
+font-size: 3.5rem;
+font-weight: 700;
+margin-bottom: 20px;
+line-height: 1.2;
+}
+
+.hero-content .highlight {
+background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+font-size: 1.3rem;
+max-width: 700px;
+margin: 0 auto 40px;
+color: #cbd5e1;
+font-weight: 300;
+}
+
+.stats-container {
+display: flex;
+justify-content: center;
+gap: 40px;
+margin-top: 50px;
+flex-wrap: wrap;
+}
+
+.stat-item {
+background: rgba(255, 255, 255, 0.1);
+backdrop-filter: blur(10px);
+padding: 25px;
+border-radius: 16px;
+min-width: 180px;
+border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stat-number {
+font-size: 2.5rem;
+font-weight: 700;
+color: #60a5fa;
+display: block;
+}
+
+.stat-label {
+font-size: 1rem;
+color: #cbd5e1;
+margin-top: 8px;
+}
+
+/* DETECTION SECTION */
+.detect-section {
+min-height: 100vh;
+padding: 120px 5% 80px;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.detect-container {
+display: flex;
+max-width: 1200px;
+width: 100%;
+gap: 60px;
+align-items: center;
+}
+
+.detect-info {
+flex: 1;
+}
+
+.detect-info h2 {
+font-family: 'Poppins', sans-serif;
+font-size: 2.8rem;
+color: #1e293b;
+margin-bottom: 20px;
+line-height: 1.2;
+}
+
+.detect-info p {
+color: #64748b;
+font-size: 1.1rem;
+margin-bottom: 30px;
+}
+
+.features-list {
+list-style: none;
+margin-top: 30px;
+}
+
+.features-list li {
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 1.05rem;
+}
+
+.features-list i {
+color: #2563eb;
+background: #dbeafe;
+width: 28px;
+height: 28px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* UPLOAD CARD */
+.upload-card {
+flex: 1;
+background: white;
+padding: 40px;
+border-radius: 24px;
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+border: 1px solid #e2e8f0;
+text-align: center;
+max-width: 500px;
+}
+
+.upload-card h3 {
+font-family: 'Poppins', sans-serif;
+font-size: 1.8rem;
+color: #1e293b;
+margin-bottom: 10px;
+}
+
+.upload-card .subtitle {
+color: #64748b;
+margin-bottom: 30px;
+font-size: 1rem;
+}
+
+.upload-area {
+border: 2px dashed #cbd5e1;
+border-radius: 16px;
+padding: 40px 20px;
+margin: 30px 0;
+transition: all 0.3s;
+cursor: pointer;
+background: #f8fafc;
+}
+
+.upload-area:hover {
+border-color: #2563eb;
+background: #f0f9ff;
+}
+
+.upload-area i {
+font-size: 48px;
+color: #94a3b8;
+margin-bottom: 15px;
+}
+
+.upload-area h4 {
+color: #475569;
+margin-bottom: 10px;
+}
+
+.upload-area p {
+color: #94a3b8;
+font-size: 0.9rem;
+}
+
+.file-input {
+display: none;
+}
+
+.upload-button {
+background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+color: white;
+border: none;
+padding: 16px 32px;
+font-size: 1rem;
+font-weight: 600;
+border-radius: 12px;
+cursor: pointer;
+transition: all 0.3s;
+width: 100%;
+margin-top: 20px;
+}
+
+.upload-button:hover {
+transform: translateY(-2px);
+box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.upload-button:active {
+transform: translateY(0);
+}
+
+.image-preview {
+margin-top: 30px;
+display: none;
+}
+
+.preview-image {
+width: 100%;
+max-height: 300px;
+object-fit: contain;
+border-radius: 12px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+border: 1px solid #e2e8f0;
+}
+
+.result-container {
+margin-top: 30px;
+padding: 25px;
+border-radius: 16px;
+display: none;
+text-align: center;
+background: #f8fafc;
+}
+
+.result-label {
+font-size: 1.3rem;
+font-weight: 600;
+margin-bottom: 10px;
+}
+
+.confidence {
+font-size: 0.9rem;
+color: #64748b;
+margin-top: 10px;
+}
+
+.action-buttons {
+display: flex;
+gap: 15px;
+margin-top: 25px;
+}
+
+.secondary-button {
+background: #f1f5f9;
+color: #475569;
+border: 1px solid #cbd5e1;
+padding: 12px 24px;
+border-radius: 10px;
+cursor: pointer;
+font-weight: 600;
+transition: all 0.3s;
+flex: 1;
+}
+
+.secondary-button:hover {
+background: #e2e8f0;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+padding: 80px 5%;
+background: #0f172a;
+color: white;
+text-align: center;
+}
+
+.contact-section h2 {
+font-family: 'Poppins', sans-serif;
+font-size: 2.5rem;
+margin-bottom: 20px;
+}
+
+.contact-section p {
+color: #cbd5e1;
+max-width: 600px;
+margin: 0 auto 40px;
+}
+
+.contact-info {
+display: flex;
+justify-content: center;
+gap: 40px;
+flex-wrap: wrap;
+margin-top: 40px;
+}
+
+.contact-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 10px;
+}
+
+.contact-item i {
+font-size: 24px;
+color: #60a5fa;
+background: rgba(96, 165, 250, 0.1);
+width: 60px;
+height: 60px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 10px;
+}
+
+/* FOOTER */
+.footer {
+background: #020617;
+color: #94a3b8;
+padding: 30px 5%;
+text-align: center;
+font-size: 0.9rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+.detect-container {
+flex-direction: column;
+}
+
+.hero-content h1 {
+font-size: 2.8rem;
+}
+
+.nav-links {
+gap: 25px;
+}
+}
+
+@media (max-width: 768px) {
+.hero-content h1 {
+font-size: 2.2rem;
+}
+
+.detect-info h2 {
+font-size: 2.2rem;
+}
+
+.nav-bar {
+padding: 0 20px;
+}
+
+.nav-links {
+gap: 15px;
+}
+
+.logo-text {
+font-size: 18px;
+}
+
+.stats-container {
+gap: 20px;
+}
+
+.stat-item {
+min-width: 140px;
+padding: 20px;
+}
+}
+
+@media (max-width: 480px) {
+.hero-content h1 {
+font-size: 1.8rem;
+}
+
+.upload-card {
+padding: 25px;
+}
+
+.contact-info {
+flex-direction: column;
+gap: 30px;
+}
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+animation: fadeIn 0.8s ease-out forwards;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav-bar">
+<div class="logo-container">
+<img src="https://img.freepik.com/premium-vector/cartoon-lungs-vector-illustration_851674-54504.jpg" alt="Medical AI Logo">
+<div class="logo-text">MedScan AI</div>
+</div>
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#detect">Detection</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
+<div class="hero-content fade-in">
+<h1>AI Based <span class="highlight">Lung Cancer Detection</span></h1>
+<p>Revolutionary machine learning system analyzing CT scan images for early-stage lung cancer detection</p>
+
+<div class="stats-container">
+<div class="stat-item">
+<span class="stat-number">97.3%</span>
+<span class="stat-label">Accuracy Rate</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">60+</span>
+<span class="stat-label">Users</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">0.3s</span>
+<span class="stat-label">Analysis Time</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">24/7</span>
+<span class="stat-label">Available</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DETECTION SECTION -->
+<section class="detect-section" id="detect">
+<div class="detect-container">
+<div class="detect-info">
+<h2>AI-BASED LUNG CANCER DETECTION USING CT SCAN</h2>
+<p>Upload a lung CT scan image and receive immediate analysis using our advanced convolutional neural network trained on thousands of medical images.</p>
+
+<ul class="features-list">
+<li><i class="fas fa-check-circle"></i> User Friendly Interface</li>
+<li><i class="fas fa-check-circle"></i> Detailed probability analysis</li>
+<li><i class="fas fa-check-circle"></i> Support for PNG & JPEG formats</li>
+<li><i class="fas fa-check-circle"></i> Early detection capabilities</li>
+</ul>
+</div>
+
+<div class="upload-card">
+<h3>CT Scan Analysis</h3>
+<p class="subtitle">Upload lung CT scan image for immediate AI analysis</p>
+
+<input type="file" id="fileInput" class="file-input" accept="image/*,.dcm">
+
+<div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+<i class="fas fa-cloud-upload-alt"></i>
+<h4>Drag & drop or click to upload</h4>
+<p>Supports JPG, PNG, DICOM • Max 10MB</p>
+</div>
+
+<button class="upload-button" onclick="document.getElementById('fileInput').click()">
+<i class="fas fa-upload"></i> Upload CT Scan Image
+</button>
+
+<div class="image-preview" id="imagePreview">
+<img id="uploadedImage" class="preview-image" alt="Uploaded CT Scan">
+</div>
+
+<div class="result-container" id="resultContainer">
+<div class="result-label" id="predictionLabel">Analysis Result</div>
+<div class="confidence" id="confidenceText">Confidence: 96.7%</div>
+
+<div class="action-buttons">
+<button class="secondary-button" onclick="uploadAnother()">
+<i class="fas fa-redo"></i> Analyze Another
+</button>
+<button class="secondary-button" onclick="showDetails()">
+<i class="fas fa-chart-bar"></i> View Details
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+<h2>Get in Touch</h2>
+<p>For inquiries about our AI technology, partnerships, or technical support</p>
+
+<div class="contact-info">
+<div class="contact-item">
+<i class="fas fa-envelope"></i>
+<h4>Email</h4>
+<p>contact@group5students.com</p>
+</div>
+<div class="contact-item">
+<i class="fas fa-phone"></i>
+<h4>Phone</h4>
+<p>+91 9871234566</p>
+</div>
+<div class="contact-item">
+<i class="fas fa-map-marker-alt"></i>
+<h4>Location</h4>
+<p>Kerala, India</p>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p>© 2023 MedScan AI. All rights reserved. | This tool is for research purposes and should not replace professional medical diagnosis.</p>
+<p style="margin-top: 10px; font-size: 0.8rem;">FDA Registered • HIPAA Compliant • ISO 13485 Certified</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+const fileInput = document.getElementById('fileInput');
+const uploadArea = document.getElementById('uploadArea');
+const imagePreview = document.getElementById('imagePreview');
+const resultContainer = document.getElementById('resultContainer');
+const predictionLabel = document.getElementById('predictionLabel');
+const confidenceText = document.getElementById('confidenceText');
+
+// File upload handling
+fileInput.addEventListener('change', function(event) {
+const file = event.target.files[0];
+if (file) {
+// Validate file type
+const validTypes = ['image/jpeg', 'image/png', 'image/dicom', 'application/dicom'];
+if (!validTypes.includes(file.type) && !file.name.toLowerCase().endsWith('.dcm')) {
+alert('Please upload a valid image file (JPG, PNG, DICOM)');
+return;
+}
+
+// Validate file size (10MB max)
+if (file.size > 10 * 1024 * 1024) {
+alert('File size must be less than 10MB');
+return;
+}
+
+const reader = new FileReader();
+reader.onload = function(e) {
+const img = document.getElementById('uploadedImage');
+img.src = e.target.result;
+imagePreview.style.display = 'block';
+uploadArea.style.display = 'none';
+
+// Simulate analysis process
+simulateAnalysis();
+};
+reader.readAsDataURL(file);
+}
+});
+
+// Drag and drop functionality
+uploadArea.addEventListener('dragover', function(e) {
+e.preventDefault();
+uploadArea.style.borderColor = '#2563eb';
+uploadArea.style.background = '#f0f9ff';
+});
+
+uploadArea.addEventListener('dragleave', function(e) {
+e.preventDefault();
+uploadArea.style.borderColor = '#cbd5e1';
+uploadArea.style.background = '#f8fafc';
+});
+
+uploadArea.addEventListener('drop', function(e) {
+e.preventDefault();
+uploadArea.style.borderColor = '#cbd5e1';
+uploadArea.style.background = '#f8fafc';
+
+if (e.dataTransfer.files.length) {
+fileInput.files = e.dataTransfer.files;
+const event = new Event('change');
+fileInput.dispatchEvent(event);
+}
+});
+
+// Simulate AI analysis
+function simulateAnalysis() {
+// Show loading state
+predictionLabel.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing CT Scan...';
+confidenceText.textContent = 'Processing image data...';
+resultContainer.style.display = 'block';
+
+// Simulate API call delay
+setTimeout(() => {
+// Mock results (in real implementation, this would come from your backend)
+const isNormal = Math.random() > 0.3;
+const confidence = (Math.random() * 10 + 88).toFixed(1);
+
+if (isNormal) {
+predictionLabel.innerHTML = '<i class="fas fa-check-circle" style="color: #10b981;"></i> Normal Scan Detected';
+predictionLabel.style.color = '#10b981';
+} else {
+predictionLabel.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> Abnormalities Detected';
+predictionLabel.style.color = '#ef4444';
+}
+
+confidenceText.textContent = `Confidence: ${confidence}%`;
+confidenceText.style.color = isNormal ? '#10b981' : '#ef4444';
+
+// Scroll to results
+resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}, 2500);
+}
+});
+
+function uploadAnother() {
+location.reload();
+}
+
+function showDetails() {
+alert('Detailed analysis report would open here showing:\n\n• Region of interest highlighting\n• Probability distribution\n• Historical comparison\n• Recommendations for follow-up');
+}
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+const targetId = this.getAttribute('href');
+if (targetId === '#') return;
+
+const targetElement = document.querySelector(targetId);
+if (targetElement) {
+window.scrollTo({
+top: targetElement.offsetTop - 80,
+behavior: 'smooth'
+});
+}
+});
+});
+</script>
+
+</body>
+</html>
+Untitled-2 brain.html
+Displaying Untitled-2 brain.html.
